@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+_dev/
+server.log
+live.md
+*.tgz
+.DS_Store
+Thumbs.db

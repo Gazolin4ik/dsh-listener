@@ -1,0 +1,32 @@
+{
+  "name": "@local/dsh-listener",
+  "version": "1.1.2",
+  "private": true,
+  "description": "Слушатель: живая расшифровка системного звука (Discord, звонки, видео) и подсказка, что ответить, прямо в DSH.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "dsh-desktop-workbenches",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
